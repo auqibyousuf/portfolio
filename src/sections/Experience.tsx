@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CheckCircle2 } from "lucide-react";
+import { Words } from "../components/Reveal";
 import { SITE } from "../data/site";
 import { Character } from "../components/Character";
 
@@ -39,7 +40,8 @@ export function Experience() {
       <div className="mx-auto grid max-w-[1280px] gap-10 px-6 py-24 lg:h-full lg:grid-cols-[0.78fr_1.22fr] lg:items-center lg:py-0">
         <div className="relative">
           <p className="section-no mb-5">02 &nbsp;/&nbsp; EXPERIENCE</p>
-          <h2 className="h-display text-[clamp(2.2rem,5vw,4rem)]">{experience.title}</h2>
+          <h2 className="h-display text-[clamp(2.2rem,5vw,4rem)]"><Words text={experience.title} />
+</h2>
           <p className="mt-5 max-w-md text-base leading-relaxed text-mute sm:text-lg">{experience.intro}</p>
           <div className="xp-char mt-6 hidden lg:block">
             <Character pose="think" className="mx-auto h-[min(40svh,340px)] w-auto drop-shadow-[0_24px_30px_rgba(15,18,24,0.16)]" title="Auqib thinking" />

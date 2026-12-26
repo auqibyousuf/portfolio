@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { Words } from "../components/Reveal";
 import { SITE } from "../data/site";
 import type { ProjectItem } from "../data/portfolioData";
 import { Character } from "../components/Character";
@@ -32,7 +33,8 @@ export function Projects({ onSelect }: { onSelect: (p: ProjectItem) => void }) {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="section-no mb-5">03 &nbsp;/&nbsp; PROJECTS</p>
-            <h2 className="h-display text-[clamp(2.2rem,5vw,4rem)]">{projects.title}</h2>
+            <h2 className="h-display text-[clamp(2.2rem,5vw,4rem)]"><Words text={projects.title} />
+</h2>
           </div>
           <p className="max-w-sm text-base leading-relaxed text-mute">{projects.intro}</p>
         </div>

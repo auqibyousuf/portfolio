@@ -4,7 +4,7 @@ import { AlertCircle, CheckCircle2, Loader2, Mail, MapPin, Phone, Send } from "l
 import { SITE } from "../data/site";
 import { Character } from "../components/Character";
 import { Ticker } from "../components/Ticker";
-import { Reveal } from "../components/Reveal";
+import { Reveal, Words } from "../components/Reveal";
 import { GithubIcon, LinkedinIcon } from "../components/icons";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -90,7 +90,8 @@ export function Contact() {
         <div className="flex flex-col">
           <Reveal>
             <p className="section-no mb-5">06 &nbsp;/&nbsp; CONTACT</p>
-            <h2 className="h-display text-[clamp(2.4rem,5.6vw,4.6rem)]">{contact.title}</h2>
+            <h2 className="h-display text-[clamp(2.4rem,5.6vw,4.6rem)]"><Words text={contact.title} />
+</h2>
             <p className="mt-6 max-w-md text-base leading-relaxed text-mute sm:text-lg">{contact.intro}</p>
           </Reveal>
 

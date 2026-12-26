@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { SITE } from "../data/site";
 import { Character } from "../components/Character";
 import { Ticker } from "../components/Ticker";
-import { Reveal } from "../components/Reveal";
+import { Reveal, Words } from "../components/Reveal";
 
 /** Bento grid. The spotlight card shows the active category; the other categories are tiles that take over on click. */
 export function Skills() {
@@ -27,7 +27,8 @@ export function Skills() {
         <Reveal className="mb-10 flex items-end justify-between gap-8">
           <div className="max-w-3xl">
             <p className="section-no mb-5">04 &nbsp;/&nbsp; SKILLS</p>
-            <h2 className="h-display text-[clamp(2.2rem,5vw,4rem)]">{skills.title}</h2>
+            <h2 className="h-display text-[clamp(2.2rem,5vw,4rem)]"><Words text={skills.title} />
+</h2>
           </div>
           <Character pose="point-left" className="float-slow -mb-2 hidden h-[230px] w-auto shrink-0 drop-shadow-[0_20px_24px_rgba(15,18,24,0.14)] md:block" />
         </Reveal>
