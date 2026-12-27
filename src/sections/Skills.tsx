@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { SITE } from "../data/site";
 import { Character } from "../components/Character";
 import { Ticker } from "../components/Ticker";
-import { Reveal } from "../components/Reveal";
+import { Reveal, Words } from "../components/Reveal";
 
 /** Bento grid. The spotlight card shows the active category; the other categories are tiles that take over on click. */
 export function Skills() {
@@ -27,12 +27,13 @@ export function Skills() {
         <Reveal className="mb-10 flex items-end justify-between gap-8">
           <div className="max-w-3xl">
             <p className="section-no mb-5">04 &nbsp;/&nbsp; SKILLS</p>
-            <h2 className="h-display text-[clamp(2.2rem,5vw,4rem)]">{skills.title}</h2>
+            <h2 className="h-display text-[clamp(2.2rem,5vw,4rem)]"><Words text={skills.title} />
+</h2>
           </div>
           <Character pose="point-left" className="float-slow -mb-2 hidden h-[230px] w-auto shrink-0 drop-shadow-[0_20px_24px_rgba(15,18,24,0.14)] md:block" />
         </Reveal>
 
-        <div role="tablist" aria-label="Skill categories" className="mb-6 flex flex-wrap gap-2">
+        <div data-stagger role="tablist" aria-label="Skill categories" className="mb-6 flex flex-wrap gap-2">
           {names.map((n, i) => (
             <button
               key={n}
@@ -55,7 +56,7 @@ export function Skills() {
           ))}
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-4 lg:grid-rows-[auto_auto]">
+        <div data-stagger className="grid gap-4 lg:grid-cols-4 lg:grid-rows-[auto_auto]">
           {/* spotlight */}
           <div id="skill-panel" role="tabpanel" aria-labelledby={`skill-tab-${names.indexOf(active)}`} className="card relative overflow-hidden p-7 sm:p-10 lg:col-span-2 lg:row-span-2">
             <div aria-hidden="true" className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent/10 blur-2xl" />

@@ -7,7 +7,7 @@ export function Magnetic({ children, strength = 0.28, className = "" }: { childr
 
   const move = (e: React.PointerEvent) => {
     const el = ref.current;
-    if (!el || e.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || e.pointerType === "touch" || false) return;
     const r = el.getBoundingClientRect();
     gsap.to(el, { x: (e.clientX - (r.left + r.width / 2)) * strength, y: (e.clientY - (r.top + r.height / 2)) * strength, duration: 0.35, ease: "power3.out" });
   };

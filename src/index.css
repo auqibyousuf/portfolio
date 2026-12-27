@@ -77,14 +77,30 @@ section[id], footer[id] { scroll-margin-top: 5rem; }
     @apply font-display font-semibold tracking-[-0.03em] leading-[0.98] text-ink;
   }
   .card {
-    @apply rounded-card bg-surface shadow-card border border-line/60;
+    @apply relative rounded-card bg-surface shadow-card border border-line/60;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
   }
+  .card::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    opacity: var(--glow, 0); transition: opacity 0.35s ease;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / 0.13), transparent 60%);
+  }
+  .card:hover { @apply shadow-lift; }
   .glass {
     @apply border border-surface/70 bg-surface/60 backdrop-blur-xl shadow-card;
   }
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold tracking-tight transition-[background,color,transform,box-shadow] duration-300 cursor-pointer;
   }
+  .btn { @apply relative overflow-hidden; }
+  .btn::before {
+    content: ""; position: absolute; inset: 0; transform: translateX(-120%) skewX(-18deg);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.28), transparent);
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn:hover::before { transform: translateX(120%) skewX(-18deg); }
+  .btn:active { transform: scale(0.96); }
   .btn-primary { @apply bg-ink text-onink hover:bg-accent hover:text-white; }
   .btn-accent { @apply bg-accent text-white hover:bg-accent-deep; }
   .btn-ghost { @apply border border-ink/15 bg-surface/70 text-ink hover:border-ink hover:bg-surface; }
@@ -112,10 +128,6 @@ section[id], footer[id] { scroll-margin-top: 5rem; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .ticker-track, .float, .float-slow, .confetti { animation: none; }
-}
 
 /* Crosshair cursor */
 .crosshair-layer { position: fixed; inset: 0; z-index: 9999; pointer-events: none; }

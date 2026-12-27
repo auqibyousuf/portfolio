@@ -13,7 +13,7 @@ export function CrosshairCursor() {
   const label = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || false) return;
     const d = dot.current, r = ring.current, h = hLine.current, v = vLine.current, l = label.current;
     if (!d || !r || !h || !v || !l) return;
 

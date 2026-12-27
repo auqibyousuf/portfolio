@@ -24,7 +24,7 @@ export function MeshBackground() {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = false;
     let W = 0;
     let H = 0;
     let dpr = 1;

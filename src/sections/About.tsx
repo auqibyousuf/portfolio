@@ -15,7 +15,7 @@ export function About({ onSelect }: { onSelect: (p: ProjectItem) => void }) {
 
   useLayoutEffect(() => {
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    mm.add("(min-width: 0px)", () => {
       const q = gsap.utils.selector(root);
       gsap.from(q(".about-line"), {
         yPercent: 110, duration: 1, ease: "power4.out", stagger: 0.1,
