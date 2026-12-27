@@ -7,6 +7,7 @@ import { Navbar } from "./components/Navbar";
 import { MeshBackground } from "./components/MeshBackground";
 import { CrosshairCursor } from "./components/CrosshairCursor";
 import { MotionFX } from "./components/MotionFX";
+import { ScrollFX } from "./components/ScrollFX";
 import { ProjectModal } from "./components/ProjectModal";
 import { Hero } from "./sections/Hero";
 import { About } from "./sections/About";
@@ -38,6 +39,7 @@ export default function App() {
       <MeshBackground />
       <CrosshairCursor />
       <MotionFX />
+      <ScrollFX ready={!loading} />
       <AnimatePresence>{loading && <Preloader onDone={done} />}</AnimatePresence>
       <Navbar ready={!loading} />
       <main>
