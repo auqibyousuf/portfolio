@@ -1,12 +1,12 @@
 import { useEffect } from "react";
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 
 /**
  * Site-wide motion layer: scroll progress bar, 3D tilt + cursor spotlight on cards,
  * and tickers that skew and speed up with scroll velocity.
  */
 export function MotionFX() {
-  const reduce = useReducedMotion();
+  const reduce = false; // motion always on
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 24, mass: 0.4 });
 

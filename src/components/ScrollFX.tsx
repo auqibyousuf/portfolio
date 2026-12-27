@@ -15,7 +15,7 @@ export function ScrollFX({ ready }: { ready: boolean }) {
     const mm = gsap.matchMedia();
     let lenis: Lenis | null = null;
 
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    mm.add("(min-width: 0px)", () => {
       lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95, anchors: true });
       lenis.on("scroll", ScrollTrigger.update);
       const tick = (t: number) => lenis?.raf(t * 1000);

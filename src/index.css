@@ -128,12 +128,6 @@ section[id], footer[id] { scroll-margin-top: 5rem; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .card { transform: none; }
-  .btn::before { display: none; }
-  .ticker-track, .float, .float-slow, .confetti { animation: none; }
-}
 
 /* Crosshair cursor */
 .crosshair-layer { position: fixed; inset: 0; z-index: 9999; pointer-events: none; }

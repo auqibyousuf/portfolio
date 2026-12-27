@@ -13,4 +13,4 @@ export function useMedia(query: string, initial = false) {
   return matches;
 }
 
-export const useReducedMotion = () => useMedia("(prefers-reduced-motion: reduce)");
+export const useReducedMotion = () => false; // motion is always on by design

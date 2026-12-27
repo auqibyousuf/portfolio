@@ -53,7 +53,7 @@ export function HeroCharacter({ className = "", title, onLook }: { className?: s
     const headEl = head.current;
     const bodyEl = body.current;
     const wrap = box.current;
-    if (!headEl || !bodyEl || !wrap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!headEl || !bodyEl || !wrap || false) return;
 
     const cur = { x: 0, y: 0 };
     const pointer = { x: 0, y: 0, seen: false };

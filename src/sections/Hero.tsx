@@ -42,7 +42,7 @@ export function Hero({ ready }: { ready: boolean }) {
   // Hide the entrance elements up front and build the timeline paused; it plays once the preloader has gone.
   useLayoutEffect(() => {
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    mm.add("(min-width: 0px)", () => {
       const q = gsap.utils.selector(root);
       gsap.set(q(".hero-line"), { yPercent: 110 });
       gsap.set(q(".hero-in"), { y: 36, opacity: 0 });

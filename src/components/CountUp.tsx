@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { animate, useInView, useReducedMotion } from "framer-motion";
+import { animate, useInView } from "framer-motion";
 
 /** Counts the first number in `value` up from zero when it scrolls into view ("18+" stays "18+"). */
 export function CountUp({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
-  const reduce = useReducedMotion();
+  const reduce = false; // motion always on
   const m = value.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
   const [n, setN] = useState(0);
 

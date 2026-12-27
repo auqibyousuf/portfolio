@@ -19,7 +19,7 @@ export function Experience() {
 
   useLayoutEffect(() => {
     const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+    mm.add("(min-width: 1024px)", () => {
       const cards = gsap.utils.toArray<HTMLElement>(".xp-card", root.current!);
       gsap.set(cards.slice(1), { yPercent: 108, autoAlpha: 0 });
       const tl = gsap.timeline({
