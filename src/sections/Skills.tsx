@@ -33,7 +33,7 @@ export function Skills() {
           <Character pose="point-left" className="float-slow -mb-2 hidden h-[230px] w-auto shrink-0 drop-shadow-[0_20px_24px_rgba(15,18,24,0.14)] md:block" />
         </Reveal>
 
-        <div role="tablist" aria-label="Skill categories" className="mb-6 flex flex-wrap gap-2">
+        <div data-stagger role="tablist" aria-label="Skill categories" className="mb-6 flex flex-wrap gap-2">
           {names.map((n, i) => (
             <button
               key={n}
@@ -56,7 +56,7 @@ export function Skills() {
           ))}
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-4 lg:grid-rows-[auto_auto]">
+        <div data-stagger className="grid gap-4 lg:grid-cols-4 lg:grid-rows-[auto_auto]">
           {/* spotlight */}
           <div id="skill-panel" role="tabpanel" aria-labelledby={`skill-tab-${names.indexOf(active)}`} className="card relative overflow-hidden p-7 sm:p-10 lg:col-span-2 lg:row-span-2">
             <div aria-hidden="true" className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent/10 blur-2xl" />

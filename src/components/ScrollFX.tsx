@@ -62,6 +62,14 @@ export function ScrollFX({ ready }: { ready: boolean }) {
             scrollTrigger: { trigger: h, start: "top bottom", end: "bottom top", scrub: true } });
         });
 
+        // Anything marked data-stagger: children rise in one after another.
+        gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((g) => {
+          gsap.from(Array.from(g.children), {
+            y: 60, opacity: 0, scale: 0.92, duration: 0.9, ease: "power3.out", stagger: 0.08, clearProps: "transform,opacity",
+            scrollTrigger: { trigger: g, start: "top 88%" },
+          });
+        });
+
         // Closing dark footer lifts up like a curtain.
         gsap.fromTo("footer", { yPercent: -12 }, { yPercent: 0, ease: "none",
           scrollTrigger: { trigger: "footer", start: "top bottom", end: "top 30%", scrub: true } });

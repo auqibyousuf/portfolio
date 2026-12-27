@@ -1,4 +1,6 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useLayoutEffect } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Words } from "../components/Reveal";
 import { SITE } from "../data/site";
@@ -6,11 +8,49 @@ import type { ProjectItem } from "../data/portfolioData";
 import { Character } from "../components/Character";
 import { Ticker } from "../components/Ticker";
 
+gsap.registerPlugin(ScrollTrigger);
+
 /** Streaming-style rail of project cards: scroll-snap, drag-free, with arrow controls. */
 export function Projects({ onSelect }: { onSelect: (p: ProjectItem) => void }) {
   const rail = useRef<HTMLUListElement>(null);
   const [moved, setMoved] = useState(false);
   const { projects } = SITE;
+  const root = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const mm = gsap.matchMedia();
+    const q = gsap.utils.selector(root);
+    // Every size: cards rise in one after another with a little 3D swing.
+    mm.add("(min-width: 0px)", () => {
+      gsap.from(q(".proj-card"), {
+        y: 90, opacity: 0, rotateX: -14, scale: 0.94, duration: 1, ease: "power3.out", stagger: 0.09, transformPerspective: 900,
+        scrollTrigger: { trigger: rail.current, start: "top 85%" },
+      });
+      gsap.from(q(".proj-banner"), {
+        scaleX: 0.7, opacity: 0, duration: 1.1, ease: "power4.out",
+        scrollTrigger: { trigger: ".proj-banner", start: "top 90%" },
+      });
+      gsap.to(q(".proj-watermark"), {
+        xPercent: -12, ease: "none",
+        scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true },
+      });
+    });
+    // Desktop: the page scroll drives the rail sideways, so the whole row passes by as you scroll down.
+    mm.add("(min-width: 1024px)", () => {
+      const el = rail.current;
+      if (!el) return;
+      const dist = () => Math.max(0, el.scrollWidth - el.clientWidth);
+      gsap.to(el, {
+        x: () => -dist(), ease: "none",
+        scrollTrigger: {
+          trigger: el, start: "top 80%", end: () => `+=${dist() + window.innerHeight * 0.2}`, scrub: 0.8,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => setMoved(self.progress > 0.04),
+        },
+      });
+    });
+    return () => mm.revert();
+  }, []);
 
   const scrollBy = (dir: 1 | -1) => {
     const el = rail.current;
@@ -19,11 +59,11 @@ export function Projects({ onSelect }: { onSelect: (p: ProjectItem) => void }) {
   };
 
   return (
-    <section id="projects" className="relative overflow-hidden bg-surface/70 py-24 sm:py-32">
+    <section id="projects" ref={root} className="relative overflow-hidden bg-surface/70 py-24 sm:py-32">
       {/* watermark */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display font-extrabold leading-none tracking-[-0.05em]"
+        className="proj-watermark pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display font-extrabold leading-none tracking-[-0.05em]"
         style={{ fontSize: "clamp(8rem, 26vw, 24rem)", color: "transparent", WebkitTextStroke: "2px rgb(var(--ink) / 0.06)" }}
       >
         WORK
@@ -40,7 +80,7 @@ export function Projects({ onSelect }: { onSelect: (p: ProjectItem) => void }) {
         </div>
 
         {/* banner with a fast ticker */}
-        <div className="relative mt-10 overflow-hidden rounded-card bg-night py-4 text-white shadow-lift">
+        <div className="proj-banner relative mt-10 overflow-hidden rounded-card bg-night py-4 text-white shadow-lift">
           <Ticker items={projects.ticker} fast className="text-white" />
         </div>
       </div>
@@ -51,10 +91,10 @@ export function Projects({ onSelect }: { onSelect: (p: ProjectItem) => void }) {
           <Character pose="point-right" className="h-[250px] w-auto drop-shadow-[0_20px_24px_rgba(15,18,24,0.16)]" />
         </div>
 
-        <ul ref={rail} onScroll={(e) => setMoved(e.currentTarget.scrollLeft > 40)} className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-10 pt-6" aria-label="Projects">
+        <ul ref={rail} onScroll={(e) => setMoved(e.currentTarget.scrollLeft > 40)} className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-10 pt-6 lg:snap-none lg:overflow-visible" aria-label="Projects">
           <li aria-hidden="true" className="hidden w-[170px] shrink-0 snap-start xl:block" />
           {projects.items.map((p, i) => (
-            <li key={p.id} className="w-[84vw] max-w-[400px] shrink-0 snap-start sm:w-[360px]">
+            <li key={p.id} className="proj-card w-[84vw] max-w-[400px] shrink-0 snap-start sm:w-[360px]">
               <button
                 type="button"
                 onClick={() => onSelect(p)}
@@ -100,7 +140,7 @@ export function Projects({ onSelect }: { onSelect: (p: ProjectItem) => void }) {
               </button>
             </li>
           ))}
-          <li className="flex w-[84vw] max-w-[400px] shrink-0 snap-start items-stretch sm:w-[360px]">
+          <li className="proj-card flex w-[84vw] max-w-[400px] shrink-0 snap-start items-stretch sm:w-[360px]">
             <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-card bg-accent p-7 text-white shadow-lift">
               <div aria-hidden="true" className="absolute -right-16 -top-16 h-52 w-52 rounded-full bg-white/10" />
               <div className="relative">
@@ -113,7 +153,7 @@ export function Projects({ onSelect }: { onSelect: (p: ProjectItem) => void }) {
           </li>
         </ul>
 
-        <div className="mx-auto mt-2 flex max-w-[1280px] justify-end gap-2 px-6">
+        <div className="mx-auto mt-2 flex max-w-[1280px] justify-end gap-2 px-6 lg:hidden">
           <button type="button" onClick={() => scrollBy(-1)} aria-label="Scroll projects left" className="grid h-12 w-12 place-items-center rounded-full border border-line bg-surface shadow-card transition-colors hover:bg-ink hover:text-white cursor-pointer">
             <ArrowLeft className="h-4 w-4" />
           </button>
